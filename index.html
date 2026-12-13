@@ -1,944 +1,154 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0F172A">
-  <title>Kasir</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    /* ==========================================================================
-       SPATIAL GLASSMORPHISM & BENTO DESIGN TOKENS
-       ========================================================================== */
-    :root {
-      /* Vibrant Emerald-Teal Accent */
-      --p: #059669;
-      --p-bright: #10B981;
-      --p-deep: #064E3B;
-      --p-tint: rgba(16, 185, 129, 0.14);
-
-      /* Glass Surfaces & Translucent Layers */
-      --glass-bg: rgba(255, 255, 255, 0.72);
-      --glass-strong: rgba(255, 255, 255, 0.88);
-      --glass-card: rgba(255, 255, 255, 0.65);
-      --glass-hover: rgba(255, 255, 255, 0.92);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --glass-edge: rgba(15, 23, 42, 0.06);
-
-      /* Typography */
-      --ink: #0F172A;
-      --ink-sec: #334155;
-      --mut: #64748B;
-
-      /* Semantic Status */
-      --amb: #F59E0B;
-      --amb-glass: rgba(254, 243, 199, 0.85);
-      --amb-ink: #92400E;
-      --err-glass: rgba(254, 226, 226, 0.85);
-      --err-ink: #991B1B;
-
-      /* Spatial Shadows */
-      --shadow-glass: 0 8px 32px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --shadow-float: 0 20px 40px -12px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      --shadow-btn: 0 8px 20px -4px rgba(5, 150, 105, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-
-      /* Radii */
-      --r-sm: 14px;
-      --r-md: 18px;
-      --r-lg: 24px;
-      --r-xl: 32px;
-    }
-
-    /* ==========================================================================
-       RESET & AMBIENT AURORA MESH CANVAS
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    body {
-      font: 15px/1.5 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink);
-      min-height: 100dvh;
-      padding-bottom: calc(175px + env(safe-area-inset-bottom));
-      -webkit-font-smoothing: antialiased;
-      /* Soft Organic Aurora Mesh Background */
-      background-color: #EEF4F2;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.22) 0px, transparent 50%),
-        radial-gradient(at 95% 5%, rgba(56, 189, 248, 0.20) 0px, transparent 48%),
-        radial-gradient(at 85% 65%, rgba(52, 211, 153, 0.16) 0px, transparent 52%),
-        radial-gradient(at 10% 90%, rgba(129, 140, 248, 0.14) 0px, transparent 50%);
-      background-attachment: fixed;
-    }
-
-    button, input {
-      font: inherit;
-    }
-
-    svg {
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2.1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      flex: none;
-    }
-
-    :focus-visible {
-      outline: 3px solid rgba(16, 185, 129, 0.5);
-      outline-offset: 2px;
-    }
-
-    /* ==========================================================================
-       GLASS BUTTONS & TRANSLUCENT INPUTS
-       ========================================================================== */
-    button {
-      min-height: 48px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: var(--r-md);
-      padding: 0 20px;
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 14.5px;
-      letter-spacing: -0.01em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: var(--shadow-btn);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease, opacity 0.15s ease;
-      user-select: none;
-    }
-
-    button:hover:not(:disabled) {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.95);
-    }
-
-    button:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    button.sec {
-      background: var(--glass-strong);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--ink);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05), inset 0 1px 0 #FFFFFF;
-    }
-
-    button.sec:hover:not(:disabled) {
-      background: #FFFFFF;
-      border-color: rgba(16, 185, 129, 0.4);
-    }
-
-    input {
-      width: 100%;
-      min-height: 50px;
-      border: 1px solid var(--glass-border);
-      border-radius: var(--r-md);
-      padding: 0 16px;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--ink);
-      font-size: 15px;
-      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.03), 0 1px 0 rgba(255, 255, 255, 0.8);
-      transition: all 0.2s ease;
-    }
-
-    input::placeholder {
-      color: #94A3B8;
-    }
-
-    input:focus {
-      outline: none;
-      background: #FFFFFF;
-      border-color: var(--p-bright);
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15), 0 4px 12px rgba(15, 23, 42, 0.04);
-    }
-
-    label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-sec);
-      margin: 16px 0 6px;
-    }
-
-    h2 {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .m {
-      color: var(--mut);
-      font-size: 13.5px;
-      line-height: 1.45;
-    }
-
-    .big {
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      font-variant-numeric: tabular-nums;
-      background: linear-gradient(135deg, var(--ink) 0%, #334155 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* ==========================================================================
-       LOGIN SCREEN (FROSTED PRISM CARD)
-       ========================================================================== */
-    #login {
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 24px 18px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.28) 0%, transparent 48%),
-        linear-gradient(145deg, #0F172A 0%, #064E3B 100%);
-    }
-
-    #login .card {
-      width: 100%;
-      max-width: 400px;
-      padding: 34px 28px;
-      margin-top: 0;
-      border-radius: var(--r-xl);
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.45), inset 0 1px 0 #FFFFFF;
-    }
-
-    #login .card::before {
-      content: '';
-      display: block;
-      width: 52px;
-      height: 52px;
-      margin-bottom: 20px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-      box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.5);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='26' height='26' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5z'/%3E%3Cpath d='M2 17l10 5 10-5'/%3E%3Cpath d='M2 12l10 5 10-5'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    #login #lt {
-      font-size: 27px !important;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-    }
-
-    #login #lb {
-      margin-top: 22px;
-      height: 52px;
-      font-size: 15.5px;
-    }
-
-    /* ==========================================================================
-       FLOATING GLASS HEADER & BENTO STATS
-       ========================================================================== */
-    header {
-      padding: calc(12px + env(safe-area-inset-top)) 14px 4px;
-      position: relative;
-      z-index: 6;
-    }
-
-    .header-glass {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 16px 18px;
-      border-radius: var(--r-xl);
-      background: rgba(15, 23, 42, 0.84);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      color: #FFFFFF;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Subtle Ambient Glow inside Dark Glass Header */
-    .header-glass::after {
-      content: '';
-      position: absolute;
-      top: -40%;
-      right: -10%;
-      width: 220px;
-      height: 220px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .top b {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      display: block;
-    }
-
-    .top small {
-      display: block;
-      color: #94A3B8;
-      font-size: 12px;
-      font-weight: 500;
-      margin-top: 1px;
-    }
-
-    .l {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .pill {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pill.ok::before {
-      content: '';
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #34D399;
-      box-shadow: 0 0 10px #34D399;
-    }
-
-    .pill.wait, .pill.run {
-      background: var(--amb-glass);
-      color: var(--amb-ink);
-      border-color: rgba(245, 158, 11, 0.4);
-    }
-
-    .pill.off {
-      background: var(--err-glass);
-      color: var(--err-ink);
-      border-color: rgba(239, 68, 68, 0.4);
-    }
-
-    .ib {
-      min-height: 40px;
-      width: 40px;
-      padding: 0;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: none;
-      color: #F8FAFC;
-    }
-
-    .ib:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.2);
-      transform: none;
-    }
-
-    /* Bento Stat Tiles */
-    .stat {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .stat div {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: var(--r-md);
-      padding: 11px 14px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #CBD5E1;
-      letter-spacing: 0.01em;
-    }
-
-    .stat b {
-      display: block;
-      font-size: 19px;
-      font-weight: 800;
-      color: #FFFFFF;
-      margin-top: 2px;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* ==========================================================================
-       MAIN STAGE & FROSTED SEARCH BAR
-       ========================================================================== */
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 12px 14px 24px;
-    }
-
-    .srch {
-      display: flex;
-      gap: 10px;
-      position: sticky;
-      top: 12px;
-      z-index: 5;
-    }
-
-    .srch input {
-      flex: 1;
-      height: 52px;
-      border-radius: var(--r-md);
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: var(--shadow-glass);
-    }
-
-    .srch button {
-      width: 52px;
-      height: 52px;
-      padding: 0;
-      border-radius: var(--r-md);
-    }
-
-    /* ==========================================================================
-       SPATIAL PRODUCT CARDS (KASIR GRID)
-       ========================================================================== */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
-      gap: 13px;
-      margin-top: 14px;
-    }
-
-    .pc {
-      position: relative;
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border-radius: var(--r-lg);
-      padding: 11px;
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-glass);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.22s ease;
-    }
-
-    .pc:hover {
-      transform: translateY(-3px);
-      background: var(--glass-hover);
-      box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.1), inset 0 1px 0 #FFFFFF;
-    }
-
-    .tile {
-      height: 86px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, hsla(var(--h), 85%, 90%, 0.85), hsla(var(--h), 75%, 82%, 0.75));
-      color: hsl(var(--h), 68%, 26%);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    }
-
-    .pn {
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--ink);
-      margin-top: 10px;
-      line-height: 1.3;
-      min-height: 2.6em;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .pp {
-      color: var(--p);
-      font-weight: 800;
-      font-size: 15px;
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
-      padding-right: 44px;
-    }
-
-    .st {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--mut);
-      margin-top: 2px;
-      padding-right: 44px;
-    }
-
-    .low {
-      color: #D97706;
-      font-weight: 700;
-    }
-
-    .add {
-      position: absolute;
-      right: 11px;
-      bottom: 11px;
-      width: 40px;
-      height: 40px;
-      min-height: 40px;
-      border-radius: 14px;
-      padding: 0;
-      font-size: 14.5px;
-      font-weight: 800;
-      box-shadow: 0 6px 14px -2px rgba(5, 150, 105, 0.35);
-    }
-
-    /* ==========================================================================
-       FROSTED GLASS CARDS & BENTO ROWS
-       ========================================================================== */
-    .card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border-radius: var(--r-lg);
-      padding: 16px 18px;
-      margin-top: 14px;
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow-glass);
-    }
-
-    .card > b {
-      display: block;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 6px;
-      letter-spacing: -0.02em;
-    }
-
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--glass-edge);
-    }
-
-    .row:first-of-type {
-      padding-top: 6px;
-    }
-
-    .row:last-child {
-      border-bottom: 0;
-      padding-bottom: 4px;
-    }
-
-    .row b {
-      font-size: 14.5px;
-      color: var(--ink);
-      display: block;
-      line-height: 1.3;
-    }
-
-    .row button.sec {
-      min-height: 40px;
-      padding: 0 14px;
-      border-radius: 13px;
-      font-size: 13.5px;
-      flex: none;
-    }
-
-    .av {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 18px;
-      background: linear-gradient(135deg, hsla(var(--h), 85%, 90%, 0.9), hsla(var(--h), 75%, 82%, 0.8));
-      color: hsl(var(--h), 68%, 26%);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      flex: none;
-    }
-
-    .two {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .full {
-      width: 100%;
-      margin-top: 14px;
-      height: 50px;
-    }
-
-    /* ==========================================================================
-       ANALYTICS BARS (LAPORAN)
-       ========================================================================== */
-    .bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      height: 112px;
-      padding-top: 14px;
-    }
-
-    .bars i {
-      flex: 1;
-      background: linear-gradient(180deg, #34D399 0%, #059669 100%);
-      border-radius: 9px 9px 4px 4px;
-      min-height: 6px;
-      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.2);
-      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* ==========================================================================
-       FLOATING DYNAMIC ISLAND CART BAR & GLASS DOCK NAV
-       ========================================================================== */
-    #bar {
-      position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: calc(92px + env(safe-area-inset-bottom));
-      display: none;
-      z-index: 12;
-      max-width: 732px;
-      margin: 0 auto;
-    }
-
-    #bar button {
-      width: 100%;
-      min-height: 58px;
-      border-radius: 99px;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      justify-content: space-between;
-      padding: 0 24px;
-      font-size: 15px;
-      box-shadow: var(--shadow-float);
-    }
-
-    #bar button span {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    #bar button span:last-child {
-      color: #34D399;
-      font-weight: 800;
-    }
-
-    /* Floating Glass Pill Dock Navigation */
-    nav {
-      position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: calc(12px + env(safe-area-inset-bottom));
-      max-width: 560px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-around;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(24px) saturate(190%);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 26px;
-      padding: 6px;
-      box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.14), inset 0 1px 0 #FFFFFF;
-      z-index: 11;
-    }
-
-    nav button {
-      flex: 1;
-      background: transparent;
-      color: var(--mut);
-      font-size: 11px;
-      font-weight: 600;
-      flex-direction: column;
-      gap: 3px;
-      min-height: 54px;
-      padding: 4px 2px;
-      border-radius: 20px;
-      border: 0;
-      box-shadow: none;
-    }
-
-    nav button:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.5);
-      color: var(--ink);
-      transform: none;
-    }
-
-    nav button.on {
-      color: #FFFFFF;
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-      font-weight: 700;
-      box-shadow: 0 6px 16px -3px rgba(5, 150, 105, 0.4);
-    }
-
-    nav button svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    /* ==========================================================================
-       FROSTED GLASS MODAL SHEET (#m) & CART STEPPER
-       ========================================================================== */
-    #m {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: flex-end;
-      z-index: 20;
-      animation: fadeIn 0.22s ease;
-    }
-
-    #m > div {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border-top: 1px solid #FFFFFF;
-      width: 100%;
-      max-width: 660px;
-      margin: 0 auto;
-      border-radius: 32px 32px 0 0;
-      padding: 14px 22px calc(26px + env(safe-area-inset-bottom));
-      max-height: 92dvh;
-      overflow-y: auto;
-      box-shadow: 0 -16px 48px rgba(15, 23, 42, 0.2);
-      animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    #m > div::before {
-      content: '';
-      display: block;
-      width: 42px;
-      height: 4.5px;
-      border-radius: 99px;
-      background: rgba(100, 116, 139, 0.3);
-      margin: 0 auto 16px;
-    }
-
-    .qty {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(241, 245, 249, 0.8);
-      padding: 4px;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-    }
-
-    .qty button {
-      width: 38px;
-      min-height: 38px;
-      border-radius: 12px;
-      padding: 0;
-      font-size: 18px;
-    }
-
-    .qty b {
-      min-width: 24px;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .chips button {
-      min-height: 40px;
-      padding: 0 15px;
-      border-radius: 99px;
-      font-size: 13.5px;
-    }
-
-    .chips button:hover {
-      background: var(--p-tint);
-      color: var(--p);
-      border-color: var(--p-bright);
-    }
-
-    .ok {
-      width: 68px;
-      height: 68px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.1));
-      color: var(--p);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      display: grid;
-      place-items: center;
-      margin: 4px auto 14px;
-      box-shadow: 0 10px 24px -6px rgba(16, 185, 129, 0.25);
-    }
-
-    /* ==========================================================================
-       DYNAMIC TOAST & SCANNER VIEWFINDER
-       ========================================================================== */
-    #toast {
-      position: fixed;
-      top: calc(16px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.9);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #FFFFFF;
-      padding: 12px 22px;
-      border-radius: 99px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
-      display: none;
-      z-index: 30;
-      max-width: 90%;
-      text-align: center;
-    }
-
-    #struk {
-      display: none;
-      white-space: pre-wrap;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(28px); opacity: 0.5; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    @media (min-width: 640px) {
-      #m {
-        align-items: center;
-        padding: 20px;
-      }
-      #m > div {
-        border-radius: var(--r-xl);
-        border: 1px solid #FFFFFF;
-        padding: 26px 30px;
-        max-width: 500px;
-      }
-      #m > div::before {
-        display: none;
-      }
-    }
-
-    @media print {
-      body > *:not(#struk) {
-        display: none !important;
-      }
-      #struk {
-        display: block;
-        width: 58mm;
-        font: 12px monospace;
-        color: #000;
-        padding: 0;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#C2410C">
+<title>Kasir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== TOKEN: gaya Portal Admin (glass, sudut besar, label kapital kecil) dengan tema ORANYE ===== */
+:root{
+  --p:#C2410C;            /* oranye tua: teks harga, aksen (kontras aman di atas putih) */
+  --p2:#EA580C;           /* oranye utama */
+  --grad:linear-gradient(135deg,#E8590C,#C2410C);
+  --glow:rgba(234,88,12,.3);
+  --soft:#FFEDD5;         /* oranye muda: latar chip & tab aktif */
+  --amb:#FCD34D;          /* amber: nominal penting di header */
+  --ink:#1E293B;--mut:#64748B;--bd:#E2E8F0;
+  --glass:rgba(255,255,255,.72);--glassbd:rgba(255,255,255,.85);
+  --sh:0 8px 30px rgba(0,0,0,.05);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{font:15px/1.5 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:linear-gradient(135deg,#F8FAFC,rgba(255,237,213,.35) 60%,rgba(254,243,199,.35));background-attachment:fixed;
+  padding-bottom:calc(170px + env(safe-area-inset-bottom));overscroll-behavior:none}
+button,input{font:inherit}
+svg{fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid rgba(249,115,22,.45);outline-offset:2px}
+::-webkit-scrollbar{display:none}
+
+/* tombol */
+button{min-height:48px;border:0;border-radius:16px;padding:0 18px;background:var(--grad);color:#fff;font-weight:700;font-size:14px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px var(--glow);user-select:none;
+  transition:transform .15s,box-shadow .15s,opacity .15s}
+button:hover:not(:disabled){box-shadow:0 10px 25px rgba(234,88,12,.4)}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+button.sec{background:#fff;color:var(--p);border:1px solid var(--bd);box-shadow:none}
+button.sec:hover:not(:disabled){background:#FFF7ED;border-color:#FDBA74;box-shadow:none}
+/* form: label kapital kecil ala Portal */
+label{display:block;font-size:10px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 6px 4px}
+input{width:100%;min-height:48px;border:1px solid var(--bd);border-radius:16px;padding:0 16px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;
+  transition:border-color .18s,box-shadow .18s}
+input::placeholder{color:#94A3B8;font-weight:500}
+input:focus{outline:none;border-color:#FB923C;box-shadow:0 0 0 4px rgba(249,115,22,.12)}
+h2{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#F8FAFC,rgba(255,237,213,.5),rgba(254,243,199,.5))}
+#login::before,#login::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;filter:blur(100px);pointer-events:none}
+#login::before{top:-10%;left:-10%;background:rgba(251,146,60,.35)}#login::after{bottom:-10%;right:-10%;background:rgba(245,158,11,.3)}
+#login .card{position:relative;z-index:1;width:100%;max-width:380px;margin:0;padding:32px;border-radius:40px;background:rgba(255,255,255,.5);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.logo{width:84px;height:84px;margin:0 auto 14px;display:grid;place-items:center;border-radius:28px;background:rgba(255,255,255,.7);border:1px solid #fff;color:var(--p2);box-shadow:0 10px 25px var(--glow)}
+#login h1{font-size:24px;font-weight:800;text-align:center;letter-spacing:-.02em}
+.sub{text-align:center;color:var(--p);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin:2px 0 14px}
+#le{color:#E11D48;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.2);border-radius:16px;padding:10px 14px;margin-top:12px;font-size:12.5px;font-weight:700}
+#le:empty{display:none}
+
+/* header app-bar */
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#DB4A0B,#C2410C);color:#fff;
+  padding:calc(34px + env(safe-area-inset-top)) 24px 24px;border-radius:0 0 40px 40px;box-shadow:0 10px 40px -10px rgba(194,65,12,.5)}
+header::before{content:'';position:absolute;top:-40px;right:-40px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.12);filter:blur(30px)}
+.header-inner{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top>div:first-child{min-width:0}
+.top small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#FFEDD5;margin-bottom:2px}
+.top b{display:block;font-size:19px;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l{display:flex;align-items:center;gap:10px;min-width:0}
+.ib{width:40px;min-height:40px;height:40px;padding:0;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);box-shadow:none;backdrop-filter:blur(8px)}
+.ib:hover:not(:disabled){background:rgba(255,255,255,.25);box-shadow:none}
+.pill{font-size:11px;font-weight:800;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.2);white-space:nowrap}
+.pill.ok::before{content:'● ';color:#86EFAC}
+.pill.wait,.pill.run{background:var(--amb);border-color:var(--amb);color:#78350F}
+.pill.off{background:#FFE4E6;border-color:#FFE4E6;color:#9F1239}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.stat div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);border-radius:18px;padding:12px 14px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#FFEDD5}
+.stat b{display:block;margin-top:4px;font-size:22px;font-weight:800;letter-spacing:-.01em;text-transform:none;color:#fff}
+.stat div:first-child b{color:var(--amb)}
+
+main{max-width:760px;margin:auto;padding:22px 20px}
+.srch{display:flex;gap:10px}.srch input{flex:1}.srch button{width:48px;padding:0}
+
+/* kartu produk: glass + chip berwarna */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px;margin-top:16px}
+.pc{position:relative;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glassbd);border-radius:28px;padding:12px;box-shadow:var(--sh)}
+.tile{height:80px;border-radius:20px;display:grid;place-items:center;font-size:32px;font-weight:800;background:hsl(var(--h) 80% 91%);color:hsl(var(--h) 65% 30%)}
+.pn{font-weight:700;font-size:13.5px;margin-top:10px;line-height:1.25;min-height:2.5em;overflow:hidden;color:var(--ink)}
+.pp{color:var(--p);font-weight:800;font-size:14px;margin-top:2px}
+.st{font-size:11px;font-weight:600;color:var(--mut)}.low{color:#B45309;font-weight:800}
+.add{position:absolute;right:12px;bottom:12px;width:40px;height:40px;min-height:40px;border-radius:50%;padding:0;font-size:15px}
+
+/* kartu & baris daftar */
+.card{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glassbd);border-radius:28px;padding:18px;margin-top:14px;box-shadow:var(--sh)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid rgba(226,232,240,.7)}
+.row:last-child{border:0}
+.av{width:44px;height:44px;border-radius:16px;display:grid;place-items:center;font-weight:800;background:hsl(var(--h) 80% 91%);color:hsl(var(--h) 65% 30%);flex:none}
+.m{color:var(--mut);font-size:12px;font-weight:500}.big{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.full{width:100%;margin-top:14px}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:42px;min-height:42px;padding:0;font-size:20px;border-radius:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chips button{min-height:42px;font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:100px}.bars i{flex:1;background:linear-gradient(180deg,#FB923C,#C2410C);border-radius:8px 8px 0 0;min-height:4px}
+.ok{width:60px;height:60px;border-radius:50%;background:#D1FAE5;color:#059669;display:grid;place-items:center;margin:0 auto 10px}
+
+/* navigasi bawah (glass) & keranjang melayang */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(226,232,240,.8);border-radius:32px 32px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.05)}
+nav button{flex:1;flex-direction:column;gap:3px;min-height:56px;padding:0;background:none;box-shadow:none;color:var(--mut);font-size:10.5px;font-weight:800;border-radius:20px}
+nav button:hover:not(:disabled){box-shadow:none;background:#FFF7ED}
+nav button.on{background:var(--soft);color:var(--p)}
+#bar{position:fixed;left:16px;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));display:none;z-index:6}
+#bar button{width:100%;min-height:58px;border-radius:22px;justify-content:space-between;padding:0 22px;font-size:14.5px;box-shadow:0 12px 30px rgba(194,65,12,.45)}
+
+/* bottom sheet */
+#m{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#m>div{background:#fff;width:100%;max-width:560px;border-radius:32px 32px 0 0;padding:14px 24px calc(24px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:naik .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes naik{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:40px;height:6px;border-radius:99px;background:#E2E8F0;margin:0 auto 18px}
+@media(min-width:640px){#m{align-items:center}#m>div{border-radius:32px}}
+#toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:60;max-width:90%;display:none;background:#1E293B;color:#fff;font-size:13px;font-weight:700;padding:12px 18px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#struk{display:none;white-space:pre-wrap}
+@media print{body>*:not(#struk){display:none!important}#struk{display:block;width:58mm;font:12px monospace;color:#000;padding:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 
 <div id="login" hidden>
   <div class="card">
-    <h2 style="font-size:24px" id="lt"></h2>
-    <p class="m">Masuk untuk memulai sesi kasir</p>
+    <div class="logo" id="lg"></div>
+    <h1>Kasir</h1>
+    <p class="sub" id="lt"></p>
     <label for="lu">Username</label>
     <input id="lu" placeholder="Username Anda" autocapitalize="none" autocomplete="username">
     <label for="lp">Password</label>
-    <input id="lp" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key=='Enter')doLogin($('#lb'))">
-    <p id="le" style="color:#DC2626;margin-top:10px;font-size:13.5px;font-weight:600"></p>
-    <button id="lb" class="full" onclick="doLogin(this)">Masuk</button>
+    <input id="lp" type="password" placeholder="Password Anda" autocomplete="current-password" onkeydown="if(event.key=='Enter')doLogin($('#lb'))">
+    <p id="le"></p>
+    <button id="lb" class="full" onclick="doLogin(this)">Masuk ke Kasir</button>
   </div>
 </div>
 
 <div id="app" hidden>
   <header>
-    <div class="header-glass">
+    <div class="header-inner">
       <div class="top">
-        <div>
-          <b id="ht"></b>
-          <small id="who"></small>
-        </div>
-        <div class="l">
-          <span id="sync" class="pill"></span>
-          <button class="ib" onclick="keluar()" aria-label="Keluar" id="lo"></button>
-        </div>
+        <div><small id="who"></small><b id="ht"></b></div>
+        <div class="l"><span id="sync" class="pill"></span><button class="ib" onclick="keluar()" aria-label="Keluar" id="lo"></button></div>
       </div>
       <div class="stat">
         <div>Penjualan hari ini<b id="s1">Rp 0</b></div>
@@ -950,7 +160,7 @@
   <main>
     <section id="kasir">
       <div class="srch">
-        <input id="q" placeholder="Cari nama atau kode barcode…" aria-label="Cari barang" oninput="dKasir()" onkeydown="if(event.key=='Enter')cariKode(this.value)">
+        <input id="q" placeholder="Cari nama barang atau kode…" aria-label="Cari barang" oninput="dKasir()" onkeydown="if(event.key=='Enter')cariKode(this.value)">
         <button class="sec" id="sc" onclick="scan(cariKode)" aria-label="Scan barcode"></button>
       </div>
       <div id="g" class="grid"></div>
@@ -967,9 +177,9 @@
 
 <div id="m" onclick="if(event.target==this)tutup()"><div></div></div>
 
-<div id="sv" hidden style="position:fixed;inset:0;background:rgba(15,23,42,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:40;display:flex;flex-direction:column;padding:20px;gap:14px">
-  <video id="vid" playsinline muted style="flex:1;min-height:0;width:100%;object-fit:cover;border-radius:26px;border:1.5px solid rgba(255,255,255,.25);box-shadow:0 20px 50px rgba(0,0,0,.5)"></video>
-  <p style="color:#F8FAFC;text-align:center;font-weight:600;font-size:14.5px">Arahkan kamera ke barcode produk</p>
+<div id="sv" hidden style="position:fixed;inset:0;background:rgba(15,23,42,.94);z-index:70;display:flex;flex-direction:column;padding:20px;gap:14px">
+  <video id="vid" playsinline muted style="flex:1;min-height:0;width:100%;object-fit:cover;border-radius:28px;border:2px solid rgba(255,255,255,.15)"></video>
+  <p style="color:#F8FAFC;text-align:center;font-weight:700;font-size:14px">Arahkan kamera ke kode barcode</p>
   <button class="sec" onclick="stopScan()">Tutup Kamera</button>
 </div>
 
@@ -1051,7 +261,7 @@ function show(v) { mode = v; document.querySelectorAll('main>section').forEach(s
 function draw() { ({ kasir:dKasir, barang:dBarang, stok:dStok, opname:dStok, laporan:dLaporan })[mode](); bar(); ind();
   const t = wkt().slice(0, 10), x = semuaTrx().filter(r => r.waktu.slice(0, 10) == t); $('#s1').textContent = rp(x.reduce((a, r) => a + r.total, 0)); $('#s2').textContent = x.length; }
 function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 2800); }
-function buka(h) { $('#m>div').innerHTML = h; $('#m').style.display = 'flex'; }
+function buka(h) { $('#m>div').innerHTML = '<div class="grab"></div>' + h; $('#m').style.display = 'flex'; }
 function tutup() { stopScan(); $('#m').style.display = 'none'; }
 /* ===== KASIR ===== */
 function dKasir() {
@@ -1161,7 +371,7 @@ function dLaporan() {
     <div class="card"><b>Transaksi terakhir</b>${t.slice(0, 15).map(r => `<div class="row"><span class="m">${r.waktu.slice(5, 16).replace('T', ' ')}</span><span><b>${rp(r.total)}</b> <span class="m">laba ${rp(r.laba)}</span></span></div>`).join('') || '<p class="m">Belum ada data</p>'}</div>`;
 }
 /* ===== mulai ===== */
-$('#lt').textContent = TOKO; $('#ht').textContent = TOKO; $('#lo').innerHTML = ic('out', 20); $('#sc').innerHTML = ic('scan', 22);
+$('#lt').textContent = TOKO; $('#lg').innerHTML = ic('cart', 38); $('#ht').textContent = TOKO; $('#lo').innerHTML = ic('out', 20); $('#sc').innerHTML = ic('scan', 22);
 addEventListener('online', sinkron); addEventListener('offline', ind); setInterval(sinkron, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) sinkron(); });
 (async () => {
