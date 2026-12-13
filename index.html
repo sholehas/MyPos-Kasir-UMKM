@@ -3,58 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#064E3B">
+  <meta name="theme-color" content="#0F172A">
   <title>Kasir</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* ==========================================================================
-       DESIGN TOKENS & SYSTEM VARIABLES
+       SPATIAL GLASSMORPHISM & BENTO DESIGN TOKENS
        ========================================================================== */
     :root {
-      /* Brand & Primary Palette - Deep Emerald & Sage */
+      /* Vibrant Emerald-Teal Accent */
       --p: #059669;
-      --p-dark: #064E3B;
-      --p-light: #ECFDF5;
-      --p-hover: #047857;
-      --p-glow: rgba(5, 150, 105, 0.25);
+      --p-bright: #10B981;
+      --p-deep: #064E3B;
+      --p-tint: rgba(16, 185, 129, 0.14);
 
-      /* Neutral Surfaces & Backgrounds */
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --surface-alt: #F1F5F9;
-      --bd: #E2E8F0;
-      --bd-subtle: #F1F5F9;
+      /* Glass Surfaces & Translucent Layers */
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-card: rgba(255, 255, 255, 0.65);
+      --glass-hover: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-edge: rgba(15, 23, 42, 0.06);
 
-      /* Typography Colors */
-      --text-main: #0F172A;
-      --text-sec: #334155;
+      /* Typography */
+      --ink: #0F172A;
+      --ink-sec: #334155;
       --mut: #64748B;
 
-      /* Semantic Colors */
+      /* Semantic Status */
       --amb: #F59E0B;
-      --amb-bg: #FEF3C7;
-      --amb-text: #92400E;
-      --danger: #EF4444;
-      --danger-bg: #FEE2E2;
-      --danger-text: #991B1B;
+      --amb-glass: rgba(254, 243, 199, 0.85);
+      --amb-ink: #92400E;
+      --err-glass: rgba(254, 226, 226, 0.85);
+      --err-ink: #991B1B;
 
-      /* Elevation & Shadows */
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 4px 12px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 20px 35px -10px rgba(6, 78, 59, 0.28);
+      /* Spatial Shadows */
+      --shadow-glass: 0 8px 32px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-float: 0 20px 40px -12px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      --shadow-btn: 0 8px 20px -4px rgba(5, 150, 105, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 
-      /* Radii & Spacing */
-      --r-sm: 12px;
-      --r-md: 16px;
-      --r-lg: 22px;
-      --r-xl: 28px;
+      /* Radii */
+      --r-sm: 14px;
+      --r-md: 18px;
+      --r-lg: 24px;
+      --r-xl: 32px;
     }
 
     /* ==========================================================================
-       RESET & BASE TYPOGRAPHY
+       RESET & AMBIENT AURORA MESH CANVAS
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -69,11 +67,18 @@
 
     body {
       font: 15px/1.5 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      padding-bottom: calc(165px + env(safe-area-inset-bottom));
+      color: var(--ink);
+      min-height: 100dvh;
+      padding-bottom: calc(175px + env(safe-area-inset-bottom));
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      /* Soft Organic Aurora Mesh Background */
+      background-color: #EEF4F2;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.22) 0px, transparent 50%),
+        radial-gradient(at 95% 5%, rgba(56, 189, 248, 0.20) 0px, transparent 48%),
+        radial-gradient(at 85% 65%, rgba(52, 211, 153, 0.16) 0px, transparent 52%),
+        radial-gradient(at 10% 90%, rgba(129, 140, 248, 0.14) 0px, transparent 50%);
+      background-attachment: fixed;
     }
 
     button, input {
@@ -90,19 +95,19 @@
     }
 
     :focus-visible {
-      outline: 3px solid rgba(16, 185, 129, 0.45);
+      outline: 3px solid rgba(16, 185, 129, 0.5);
       outline-offset: 2px;
     }
 
     /* ==========================================================================
-       BUTTONS & FORM CONTROLS
+       GLASS BUTTONS & TRANSLUCENT INPUTS
        ========================================================================== */
     button {
       min-height: 48px;
-      border: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: var(--r-md);
-      padding: 0 18px;
-      background: linear-gradient(180deg, #10B981 0%, var(--p) 100%);
+      padding: 0 20px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
       color: #FFFFFF;
       font-weight: 700;
       font-size: 14.5px;
@@ -112,48 +117,53 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.2);
-      transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease, opacity 0.15s ease;
       user-select: none;
     }
 
     button:hover:not(:disabled) {
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+      filter: brightness(1.04);
+      transform: translateY(-1px);
     }
 
     button:active:not(:disabled) {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     button:disabled {
-      opacity: 0.45;
+      opacity: 0.42;
       cursor: not-allowed;
       box-shadow: none;
     }
 
     button.sec {
-      background: var(--surface);
-      color: var(--text-main);
-      border: 1.5px solid var(--bd);
-      box-shadow: var(--shadow-xs);
+      background: var(--glass-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ink);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05), inset 0 1px 0 #FFFFFF;
     }
 
     button.sec:hover:not(:disabled) {
-      background: var(--surface-alt);
-      border-color: #CBD5E1;
-      box-shadow: var(--shadow-sm);
+      background: #FFFFFF;
+      border-color: rgba(16, 185, 129, 0.4);
     }
 
     input {
       width: 100%;
-      min-height: 48px;
-      border: 1.5px solid var(--bd);
+      min-height: 50px;
+      border: 1px solid var(--glass-border);
       border-radius: var(--r-md);
       padding: 0 16px;
-      background: var(--surface);
-      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ink);
       font-size: 15px;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.03), 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: all 0.2s ease;
     }
 
     input::placeholder {
@@ -162,24 +172,26 @@
 
     input:focus {
       outline: none;
-      border-color: var(--p);
-      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12);
+      background: #FFFFFF;
+      border-color: var(--p-bright);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15), 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
     label {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--text-sec);
-      margin: 14px 0 6px;
-      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-sec);
+      margin: 16px 0 6px;
     }
 
     h2 {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--text-main);
+      letter-spacing: -0.03em;
+      color: var(--ink);
       margin-bottom: 4px;
     }
 
@@ -190,129 +202,148 @@
     }
 
     .big {
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
       font-variant-numeric: tabular-nums;
+      background: linear-gradient(135deg, var(--ink) 0%, #334155 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     /* ==========================================================================
-       LOGIN VIEW (ELEGANT SPLIT / ELEVATED CARD)
+       LOGIN SCREEN (FROSTED PRISM CARD)
        ========================================================================== */
     #login {
       min-height: 100dvh;
       display: grid;
       place-items: center;
-      padding: 24px 20px;
+      padding: 24px 18px;
       background:
-        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.25) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(6, 78, 59, 0.6) 0%, transparent 50%),
-        linear-gradient(145deg, #064E3B 0%, #022C22 100%);
+        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.28) 0%, transparent 48%),
+        linear-gradient(145deg, #0F172A 0%, #064E3B 100%);
     }
 
     #login .card {
       width: 100%;
       max-width: 400px;
-      padding: 32px 26px;
+      padding: 34px 28px;
       margin-top: 0;
       border-radius: var(--r-xl);
-      background: rgba(255, 255, 255, 0.98);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.45), inset 0 1px 0 #FFFFFF;
     }
 
     #login .card::before {
       content: '';
       display: block;
-      width: 48px;
-      height: 48px;
-      margin-bottom: 18px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #10B981, #047857);
-      box-shadow: 0 8px 16px -4px rgba(5, 150, 105, 0.4);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E");
+      width: 52px;
+      height: 52px;
+      margin-bottom: 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.5);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='26' height='26' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5z'/%3E%3Cpath d='M2 17l10 5 10-5'/%3E%3Cpath d='M2 12l10 5 10-5'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: center;
     }
 
     #login #lt {
-      font-size: 26px !important;
+      font-size: 27px !important;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
+      letter-spacing: -0.035em;
     }
 
     #login #lb {
-      margin-top: 20px;
+      margin-top: 22px;
       height: 52px;
       font-size: 15.5px;
     }
 
     /* ==========================================================================
-       HEADER & DASHBOARD STATS
+       FLOATING GLASS HEADER & BENTO STATS
        ========================================================================== */
     header {
-      background:
-        radial-gradient(circle at 90% -10%, rgba(52, 211, 153, 0.25) 0%, transparent 50%),
-        linear-gradient(155deg, #065F46 0%, #064E3B 55%, #022C22 100%);
-      color: #FFFFFF;
-      padding: calc(14px + env(safe-area-inset-top)) 18px 22px;
-      border-radius: 0 0 30px 30px;
-      box-shadow: 0 10px 30px -10px rgba(2, 44, 34, 0.35);
+      padding: calc(12px + env(safe-area-inset-top)) 14px 4px;
       position: relative;
-      z-index: 5;
+      z-index: 6;
     }
 
-    .header-inner {
+    .header-glass {
       max-width: 760px;
       margin: 0 auto;
+      padding: 16px 18px;
+      border-radius: var(--r-xl);
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle Ambient Glow inside Dark Glass Header */
+    .header-glass::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, transparent 70%);
+      pointer-events: none;
     }
 
     .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
     }
 
     .top b {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.025em;
       display: block;
-      line-height: 1.2;
     }
 
     .top small {
       display: block;
-      color: #A7F3D0;
-      font-size: 12.5px;
+      color: #94A3B8;
+      font-size: 12px;
       font-weight: 500;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .l {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
-    /* Sync Pill Status */
     .pill {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      letter-spacing: 0.01em;
     }
 
     .pill.ok::before {
@@ -321,55 +352,56 @@
       height: 7px;
       border-radius: 50%;
       background: #34D399;
-      box-shadow: 0 0 8px #34D399;
+      box-shadow: 0 0 10px #34D399;
     }
 
     .pill.wait, .pill.run {
-      background: var(--amb-bg);
-      color: var(--amb-text);
-      border-color: rgba(245, 158, 11, 0.3);
+      background: var(--amb-glass);
+      color: var(--amb-ink);
+      border-color: rgba(245, 158, 11, 0.4);
     }
 
     .pill.off {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border-color: rgba(239, 68, 68, 0.3);
+      background: var(--err-glass);
+      color: var(--err-ink);
+      border-color: rgba(239, 68, 68, 0.4);
     }
 
     .ib {
       min-height: 40px;
       width: 40px;
       padding: 0;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: none;
-      color: #FFFFFF;
+      color: #F8FAFC;
     }
 
     .ib:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.24);
-      box-shadow: none;
+      background: rgba(255, 255, 255, 0.2);
+      transform: none;
     }
 
-    /* Stat Cards in Header */
+    /* Bento Stat Tiles */
     .stat {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
     }
 
     .stat div {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      padding: 12px 15px;
-      font-size: 12px;
-      font-weight: 500;
-      color: #D1FAE5;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--r-md);
+      padding: 11px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #CBD5E1;
+      letter-spacing: 0.01em;
     }
 
     .stat b {
@@ -377,91 +409,94 @@
       font-size: 19px;
       font-weight: 800;
       color: #FFFFFF;
-      margin-top: 3px;
+      margin-top: 2px;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
     }
 
     /* ==========================================================================
-       MAIN CONTAINER & SEARCH BAR
+       MAIN STAGE & FROSTED SEARCH BAR
        ========================================================================== */
     main {
       max-width: 760px;
       margin: 0 auto;
-      padding: 16px 16px 20px;
+      padding: 12px 14px 24px;
     }
 
     .srch {
       display: flex;
       gap: 10px;
       position: sticky;
-      top: 10px;
-      z-index: 4;
+      top: 12px;
+      z-index: 5;
     }
 
     .srch input {
       flex: 1;
-      height: 50px;
-      border-radius: 16px;
-      background: var(--surface);
-      border: 1.5px solid var(--bd);
-      box-shadow: var(--shadow-sm);
-      padding-left: 16px;
+      height: 52px;
+      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-glass);
     }
 
     .srch button {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       padding: 0;
-      border-radius: 16px;
-      box-shadow: var(--shadow-sm);
+      border-radius: var(--r-md);
     }
 
     /* ==========================================================================
-       PRODUCT CATALOG GRID & CARDS (KASIR)
+       SPATIAL PRODUCT CARDS (KASIR GRID)
        ========================================================================== */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
+      gap: 13px;
+      margin-top: 14px;
     }
 
     .pc {
       position: relative;
-      background: var(--surface);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       border-radius: var(--r-lg);
-      padding: 12px;
-      border: 1px solid var(--bd-subtle);
-      box-shadow: var(--shadow-sm);
+      padding: 11px;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
       display: flex;
       flex-direction: column;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.22s ease;
     }
 
     .pc:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--bd);
+      transform: translateY(-3px);
+      background: var(--glass-hover);
+      box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.1), inset 0 1px 0 #FFFFFF;
     }
 
     .tile {
-      height: 88px;
-      border-radius: 15px;
+      height: 86px;
+      border-radius: 16px;
       display: grid;
       place-items: center;
       font-size: 32px;
       font-weight: 800;
       letter-spacing: -0.03em;
-      background: linear-gradient(135deg, hsl(var(--h) 75% 93%), hsl(var(--h) 65% 86%));
-      color: hsl(var(--h) 65% 28%);
-      border: 1px solid hsl(var(--h) 60% 82%);
+      background: linear-gradient(135deg, hsla(var(--h), 85%, 90%, 0.85), hsla(var(--h), 75%, 82%, 0.75));
+      color: hsl(var(--h), 68%, 26%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .pn {
       font-weight: 700;
       font-size: 14.5px;
-      color: var(--text-main);
+      color: var(--ink);
       margin-top: 10px;
       line-height: 1.3;
       min-height: 2.6em;
@@ -495,37 +530,39 @@
 
     .add {
       position: absolute;
-      right: 12px;
-      bottom: 12px;
+      right: 11px;
+      bottom: 11px;
       width: 40px;
       height: 40px;
       min-height: 40px;
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 0;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
-      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+      box-shadow: 0 6px 14px -2px rgba(5, 150, 105, 0.35);
     }
 
     /* ==========================================================================
-       CARDS, LIST ROWS & AVATARS (BARANG, RESTOK, OPNAME, LAPORAN)
+       FROSTED GLASS CARDS & BENTO ROWS
        ========================================================================== */
     .card {
-      background: var(--surface);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
       border-radius: var(--r-lg);
-      padding: 16px;
+      padding: 16px 18px;
       margin-top: 14px;
-      border: 1px solid var(--bd-subtle);
-      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
     }
 
     .card > b {
       display: block;
       font-size: 15px;
       font-weight: 800;
-      color: var(--text-main);
+      color: var(--ink);
       margin-bottom: 6px;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
     }
 
     .row {
@@ -534,7 +571,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 0;
-      border-bottom: 1px solid var(--bd-subtle);
+      border-bottom: 1px solid var(--glass-edge);
     }
 
     .row:first-of-type {
@@ -548,7 +585,7 @@
 
     .row b {
       font-size: 14.5px;
-      color: var(--text-main);
+      color: var(--ink);
       display: block;
       line-height: 1.3;
     }
@@ -556,7 +593,7 @@
     .row button.sec {
       min-height: 40px;
       padding: 0 14px;
-      border-radius: 12px;
+      border-radius: 13px;
       font-size: 13.5px;
       flex: none;
     }
@@ -564,14 +601,14 @@
     .av {
       width: 46px;
       height: 46px;
-      border-radius: 14px;
+      border-radius: 15px;
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 18px;
-      background: linear-gradient(135deg, hsl(var(--h) 75% 93%), hsl(var(--h) 65% 86%));
-      color: hsl(var(--h) 65% 28%);
-      border: 1px solid hsl(var(--h) 60% 82%);
+      background: linear-gradient(135deg, hsla(var(--h), 85%, 90%, 0.9), hsla(var(--h), 75%, 82%, 0.8));
+      color: hsl(var(--h), 68%, 26%);
+      border: 1px solid rgba(255, 255, 255, 0.8);
       flex: none;
     }
 
@@ -589,52 +626,51 @@
     }
 
     /* ==========================================================================
-       REPORTS & CHARTS (LAPORAN)
+       ANALYTICS BARS (LAPORAN)
        ========================================================================== */
     .bars {
       display: flex;
       align-items: flex-end;
       gap: 8px;
-      height: 110px;
-      padding-top: 12px;
+      height: 112px;
+      padding-top: 14px;
     }
 
     .bars i {
       flex: 1;
-      background: linear-gradient(180deg, #10B981 0%, var(--p) 100%);
-      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+      border-radius: 9px 9px 4px 4px;
       min-height: 6px;
-      transition: height 0.3s ease, opacity 0.2s ease;
-    }
-
-    .bars i:hover {
-      opacity: 0.85;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.2);
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* ==========================================================================
-       FLOATING CART BAR & BOTTOM NAVIGATION
+       FLOATING DYNAMIC ISLAND CART BAR & GLASS DOCK NAV
        ========================================================================== */
     #bar {
       position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 14px;
+      right: 14px;
+      bottom: calc(92px + env(safe-area-inset-bottom));
       display: none;
-      z-index: 10;
-      max-width: 728px;
+      z-index: 12;
+      max-width: 732px;
       margin: 0 auto;
     }
 
     #bar button {
       width: 100%;
       min-height: 58px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #065F46 0%, #064E3B 100%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       justify-content: space-between;
-      padding: 0 22px;
-      font-size: 15.5px;
-      box-shadow: var(--shadow-lg);
+      padding: 0 24px;
+      font-size: 15px;
+      box-shadow: var(--shadow-float);
     }
 
     #bar button span {
@@ -643,118 +679,126 @@
       gap: 10px;
     }
 
+    #bar button span:last-child {
+      color: #34D399;
+      font-weight: 800;
+    }
+
+    /* Floating Glass Pill Dock Navigation */
     nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      left: 14px;
+      right: 14px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      max-width: 560px;
+      margin: 0 auto;
       display: flex;
-      justify-content: center;
+      justify-content: space-around;
       gap: 4px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--bd);
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-      z-index: 9;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 26px;
+      padding: 6px;
+      box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.14), inset 0 1px 0 #FFFFFF;
+      z-index: 11;
     }
 
     nav button {
       flex: 1;
-      max-width: 130px;
       background: transparent;
       color: var(--mut);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       flex-direction: column;
-      gap: 4px;
-      min-height: 56px;
-      padding: 4px 0;
-      border-radius: 16px;
+      gap: 3px;
+      min-height: 54px;
+      padding: 4px 2px;
+      border-radius: 20px;
+      border: 0;
       box-shadow: none;
     }
 
     nav button:hover:not(:disabled) {
-      background: var(--surface-alt);
-      color: var(--text-main);
-      box-shadow: none;
+      background: rgba(255, 255, 255, 0.5);
+      color: var(--ink);
+      transform: none;
     }
 
     nav button.on {
-      color: var(--p);
-      background: var(--p-light);
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
       font-weight: 700;
+      box-shadow: 0 6px 16px -3px rgba(5, 150, 105, 0.4);
     }
 
     nav button svg {
-      width: 22px;
-      height: 22px;
-      stroke-width: 2;
-    }
-
-    nav button.on svg {
-      stroke-width: 2.3;
+      width: 20px;
+      height: 20px;
     }
 
     /* ==========================================================================
-       BOTTOM SHEET MODAL (#m) & CART CONTROLS
+       FROSTED GLASS MODAL SHEET (#m) & CART STEPPER
        ========================================================================== */
     #m {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: flex-end;
       z-index: 20;
-      animation: fadeIn 0.2s ease;
+      animation: fadeIn 0.22s ease;
     }
 
     #m > div {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border-top: 1px solid #FFFFFF;
       width: 100%;
-      max-width: 680px;
+      max-width: 660px;
       margin: 0 auto;
-      border-radius: 28px 28px 0 0;
-      padding: 12px 22px calc(24px + env(safe-area-inset-bottom));
+      border-radius: 32px 32px 0 0;
+      padding: 14px 22px calc(26px + env(safe-area-inset-bottom));
       max-height: 92dvh;
       overflow-y: auto;
-      box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.18);
-      animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 -16px 48px rgba(15, 23, 42, 0.2);
+      animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Decorative Bottom Sheet Handle */
     #m > div::before {
       content: '';
       display: block;
-      width: 40px;
-      height: 4px;
+      width: 42px;
+      height: 4.5px;
       border-radius: 99px;
-      background: #CBD5E1;
-      margin: 0 auto 14px;
+      background: rgba(100, 116, 139, 0.3);
+      margin: 0 auto 16px;
     }
 
     .qty {
       display: flex;
       align-items: center;
-      gap: 12px;
-      background: var(--surface-alt);
+      gap: 10px;
+      background: rgba(241, 245, 249, 0.8);
       padding: 4px;
-      border-radius: 14px;
-      border: 1px solid var(--bd);
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
     }
 
     .qty button {
       width: 38px;
       min-height: 38px;
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 0;
       font-size: 18px;
     }
 
     .qty b {
-      min-width: 22px;
+      min-width: 24px;
       text-align: center;
       font-variant-numeric: tabular-nums;
     }
@@ -768,54 +812,52 @@
 
     .chips button {
       min-height: 40px;
-      padding: 0 14px;
-      border-radius: 12px;
+      padding: 0 15px;
+      border-radius: 99px;
       font-size: 13.5px;
-      background: var(--surface-alt);
-      border-color: var(--bd);
     }
 
     .chips button:hover {
-      background: var(--p-light);
+      background: var(--p-tint);
       color: var(--p);
-      border-color: var(--p);
+      border-color: var(--p-bright);
     }
 
     .ok {
-      width: 64px;
-      height: 64px;
-      border-radius: 22px;
-      background: var(--p-light);
+      width: 68px;
+      height: 68px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.1));
       color: var(--p);
-      border: 1px solid #A7F3D0;
+      border: 1px solid rgba(16, 185, 129, 0.35);
       display: grid;
       place-items: center;
-      margin: 4px auto 12px;
+      margin: 4px auto 14px;
+      box-shadow: 0 10px 24px -6px rgba(16, 185, 129, 0.25);
     }
 
     /* ==========================================================================
-       TOAST & BARCODE SCANNER OVERLAY
+       DYNAMIC TOAST & SCANNER VIEWFINDER
        ========================================================================== */
     #toast {
       position: fixed;
       top: calc(16px + env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
-      background: #0F172A;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #FFFFFF;
-      padding: 12px 20px;
+      padding: 12px 22px;
       border-radius: 99px;
       font-size: 13.5px;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
       display: none;
       z-index: 30;
       max-width: 90%;
       text-align: center;
-    }
-
-    #sv {
-      backdrop-filter: blur(8px);
     }
 
     #struk {
@@ -823,16 +865,13 @@
       white-space: pre-wrap;
     }
 
-    /* ==========================================================================
-       KEYFRAMES, RESPONSIVE & PRINT STYLES
-       ========================================================================== */
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
     }
 
     @keyframes slideUp {
-      from { transform: translateY(24px); opacity: 0.6; }
+      from { transform: translateY(28px); opacity: 0.5; }
       to { transform: translateY(0); opacity: 1; }
     }
 
@@ -843,8 +882,9 @@
       }
       #m > div {
         border-radius: var(--r-xl);
-        padding: 24px 28px;
-        max-width: 520px;
+        border: 1px solid #FFFFFF;
+        padding: 26px 30px;
+        max-width: 500px;
       }
       #m > div::before {
         display: none;
@@ -879,9 +919,9 @@
     <h2 style="font-size:24px" id="lt"></h2>
     <p class="m">Masuk untuk memulai sesi kasir</p>
     <label for="lu">Username</label>
-    <input id="lu" placeholder="Masukkan username" autocapitalize="none" autocomplete="username">
+    <input id="lu" placeholder="Username Anda" autocapitalize="none" autocomplete="username">
     <label for="lp">Password</label>
-    <input id="lp" type="password" placeholder="Masukkan password" autocomplete="current-password" onkeydown="if(event.key=='Enter')doLogin($('#lb'))">
+    <input id="lp" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key=='Enter')doLogin($('#lb'))">
     <p id="le" style="color:#DC2626;margin-top:10px;font-size:13.5px;font-weight:600"></p>
     <button id="lb" class="full" onclick="doLogin(this)">Masuk</button>
   </div>
@@ -889,7 +929,7 @@
 
 <div id="app" hidden>
   <header>
-    <div class="header-inner">
+    <div class="header-glass">
       <div class="top">
         <div>
           <b id="ht"></b>
@@ -910,7 +950,7 @@
   <main>
     <section id="kasir">
       <div class="srch">
-        <input id="q" placeholder="Cari nama barang atau kode…" aria-label="Cari barang" oninput="dKasir()" onkeydown="if(event.key=='Enter')cariKode(this.value)">
+        <input id="q" placeholder="Cari nama atau kode barcode…" aria-label="Cari barang" oninput="dKasir()" onkeydown="if(event.key=='Enter')cariKode(this.value)">
         <button class="sec" id="sc" onclick="scan(cariKode)" aria-label="Scan barcode"></button>
       </div>
       <div id="g" class="grid"></div>
@@ -927,9 +967,9 @@
 
 <div id="m" onclick="if(event.target==this)tutup()"><div></div></div>
 
-<div id="sv" hidden style="position:fixed;inset:0;background:rgba(2,6,23,.94);z-index:40;display:flex;flex-direction:column;padding:20px;gap:14px">
-  <video id="vid" playsinline muted style="flex:1;min-height:0;width:100%;object-fit:cover;border-radius:22px;border:2px solid rgba(255,255,255,.15)"></video>
-  <p style="color:#F8FAFC;text-align:center;font-weight:600;font-size:14.5px">Arahkan kamera ke kode barcode</p>
+<div id="sv" hidden style="position:fixed;inset:0;background:rgba(15,23,42,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:40;display:flex;flex-direction:column;padding:20px;gap:14px">
+  <video id="vid" playsinline muted style="flex:1;min-height:0;width:100%;object-fit:cover;border-radius:26px;border:1.5px solid rgba(255,255,255,.25);box-shadow:0 20px 50px rgba(0,0,0,.5)"></video>
+  <p style="color:#F8FAFC;text-align:center;font-weight:600;font-size:14.5px">Arahkan kamera ke barcode produk</p>
   <button class="sec" onclick="stopScan()">Tutup Kamera</button>
 </div>
 
