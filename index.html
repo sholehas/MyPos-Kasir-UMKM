@@ -275,7 +275,7 @@ async function sinkron() {
     S.snap = r.barang.map(nrm); S.seq = r.seq; S.out = S.out.filter(e => !ack.has(e.eid)); S.trx = S.trx.concat(r.trx);
     await Promise.all([bulk('barang', S.snap), bulk('out', S.out), bulk('trx', S.trx), put('meta', S.seq, 'seq')]);
     S.err = 0;
-    if (r.user) { const ch = JSON.stringify(r.user.hak) != JSON.stringify(S.user.hak); S.user = r.user; put('meta', r.user, 'user'); if (ch) navBuild(); }
+    if (r.user && Array.isArray(r.user.hak)) { const ch = JSON.stringify(r.user.hak) != JSON.stringify(S.user.hak); S.user = r.user; put('meta', r.user, 'user'); if (ch) navBuild(); }
   } catch (e) { if (e.message == 'SESI') { await put('meta', '', 'token'); location.reload(); return; } S.err = 1; }
   S.synced = true; syncing = false; await hitung(); draw();
 }
@@ -429,7 +429,7 @@ let U = [], uMuat = false, pwaEv = null;
 function dAkun() {
   const u = S.user;
   $('#akun').innerHTML = `<h2>Akun & Pengaturan</h2><div class="card" style="margin-top:6px"><div class="row" style="border:0"><div class="l" style="--h:${hue(u.nama)}"><div class="av">${H(u.nama[0] || '?').toUpperCase()}</div><div><b>${H(u.nama)}</b><div class="m">@${H(u.username)} · ${H(u.peran)}</div></div></div></div>
-    <div class="m" style="margin:2px 0 4px">Hak akses: ${u.hak.map(h => HAKL.find(x => x[0] == h)[1]).join(', ') || '-'}</div><button class="sec full" onclick="fPw()">${ic('key', 20)} Ganti Password</button></div>` + pwaCard() +
+    <div class="m" style="margin:2px 0 4px">Hak akses: ${(u.hak || []).map(h => (HAKL.find(x => x[0] == h) || [0, h])[1]).join(', ') || '-'}</div><button class="sec full" onclick="fPw()">${ic('key', 20)} Ganti Password</button></div>` + pwaCard() +
     (can('pengguna') ? `<div class="card"><div class="row" style="padding-top:0"><b>Kelola Pengguna</b><button onclick="fUser()" style="min-height:40px;padding:0 14px">${ic('plus', 18)} Tambah</button></div><div id="ul"></div></div>` : '');
   if (can('pengguna')) uMuat ? renderUser() : muatUser();
 }
